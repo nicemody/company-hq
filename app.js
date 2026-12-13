@@ -97,10 +97,10 @@
     return '<div class="hq-app">' +
       '<header class="hq-head">' +
       '<h1 class="hq-h1">شركة مستر محمود</h1>' +
-      '<p class="hq-sub">تمانِية مكاتب. دوس على مكتب أي حد يفتح صفحته، وتكلم معاه بالصوت.</p>' +
+      '<p class="hq-sub">تمانِية مكاتب. دوس على مكتب أي واحدة تفتح صفحتها، وتتكلم معاها بالصوت.</p>' +
       '</header>' +
       '<div class="hq-scene">' +
-      '<img src="photos/scene.jpg" alt="مشهد مكاتب الشركة، تمانية موظفين واقفين كل واحد عند مكتبه" />' +
+      '<img src="photos/scene.jpg" alt="مشهد مكاتب الشركة وموظفيها" />' +
       spots +
       '</div>' +
       '<div class="hq-grid">' + cards + '</div>' +
@@ -117,7 +117,7 @@
       '<div class="hq-plate"><span class="hq-plate-name">' + e.name + '</span><span class="hq-plate-dept">' + e.dept + '</span></div>' +
       '</div>' +
       '<div class="hq-block">' +
-      '<h2 class="hq-h2">شغله الحالي</h2>' +
+      '<h2 class="hq-h2">' + (e.id === 'mahmoud' ? 'شغله الحالي' : 'شغلها الحالي') + '</h2>' +
       '<ul class="hq-work">' + work + '</ul>' +
       '<p class="hq-role">' + e.role + '</p>' +
       '</div>' +
@@ -136,7 +136,7 @@
       '<input data-input type="text" placeholder="أو اكتب سؤالك هنا" aria-label="اكتب سؤالك" />' +
       '<button type="button" data-send="1">ابعت</button>' +
       '</div>' +
-      '<p class="hq-honest">الردود من كارت كل موظف مكتوب عندنا، مش من موديل ذكاء اصطناعي. الموظف بيرد على اللي يعرفه عن قسمه وشغله.</p>' +
+      '<p class="hq-honest">الردود من كارت مكتوب عندنا، مش من موديل ذكاء اصطناعي. ' + (e.id === 'mahmoud' ? 'الموظف بيرد على اللي يعرفه عن قسمه وشغله.' : 'الموظفة بترد على اللي تعرفه عن قسمها وشغلها.') + '</p>' +
       '</div>' +
       '</div>' +
       '</div>';
