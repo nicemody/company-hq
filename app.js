@@ -7,38 +7,6 @@
   var app = document.getElementById('app');
   var rec = null;
   var speaking = false;
-  var voices = [];
-  var egyptianVoice = null;
-  var arabicVoice = null;
-
-  function refreshVoices() {
-    var synth = window.speechSynthesis;
-    voices = (synth && synth.getVoices) ? synth.getVoices() : [];
-    egyptianVoice = null;
-    arabicVoice = null;
-    for (var i = 0; i < voices.length; i++) {
-      var v = voices[i];
-      var lang = (v.lang || '').toLowerCase().replace('_', '-');
-      var name = v.name || '';
-      if (!egyptianVoice && lang === 'ar-eg') { egyptianVoice = v; continue; }
-      if (!egyptianVoice && /egypt|\beg\b|\bEG\b/i.test(name) && lang.indexOf('ar') === 0) { egyptianVoice = v; continue; }
-      if (!arabicVoice && lang.indexOf('ar') === 0) arabicVoice = v;
-    }
-    if (!egyptianVoice && arabicVoice && /egypt|\beg\b/i.test(arabicVoice.name || '')) egyptianVoice = arabicVoice;
-  }
-
-  if (window.speechSynthesis) {
-    refreshVoices();
-    if (typeof window.speechSynthesis.addEventListener === 'function') {
-      window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
-    } else {
-      window.speechSynthesis.onvoiceschanged = refreshVoices;
-    }
-    // بعض الأجهزة بتحمّل الأصوات متأخر
-    setTimeout(refreshVoices, 600);
-    setTimeout(refreshVoices, 2000);
-  }
-
   function homeHTML() {
     var spots = emps.map(function (e) {
       var left = (e.box.x / SCENE.w) * 100;
@@ -88,7 +56,7 @@
       '<h2 class="hq-h2">اتكلم مع ' + e.name + '</h2>' +
       '<div class="hq-talk">' +
       '<button type="button" class="hq-mic" data-mic="1"><span class="hq-mic-dot" aria-hidden="true"></span><span data-mic-label>اتكلم معايا</span></button>' +
-      '<button type="button" class="hq-voicetest" data-voicetest="1">جرّب الصوت</button>' +
+      '<button type="button" class="hq-voicetest" data-voicetest="1">اسمع الصوت</button>' +
       '<p class="hq-note" data-note hidden></p>' +
       '<p class="hq-heard" data-heard hidden></p>' +
       '<div class="hq-answer" data-answer hidden>' +
@@ -108,33 +76,6 @@
       '</div>' +
       '</div>' +
       '</div>';
-  }
-
-  function speak(text, onState) {
-    var synth = window.speechSynthesis;
-    if (!synth) {
-      if (onState) onState('no-tts');
-      return false;
-    }
-    if (!egyptianVoice) {
-      if (onState) onState('no-egyptian');
-      return false;
-    }
-    try {
-      synth.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ar-EG';
-      u.rate = 0.98;
-      u.voice = egyptianVoice;
-      u.onstart = function () { if (onState) onState('speaking'); };
-      u.onend = function () { if (onState) onState('done'); };
-      u.onerror = function () { if (onState) onState('done'); };
-      synth.speak(u);
-      return true;
-    } catch (err) {
-      if (onState) onState('no-tts');
-      return false;
-    }
   }
 
   function stopMic() {
@@ -194,14 +135,9 @@
       again.textContent = on ? 'بتكلم…' : 'قول تاني';
     }
 
-    function onSpeakState(state) {
-      setSpeaking(state === 'speaking');
-      if (state === 'no-tts') setNote('جهازك مش بيدعم النطق من المتصفح، الرد مكتوب تحت.');
-    }
-
     function playFile() {
       if (!current.key) return;
-      var a = new Audio('audio/' + current.key + '.mp3?v=16');
+      var a = new Audio('audio/' + current.key + '.mp3?v=17');
       player = a;
       a.onplay = function () { setSpeaking(true); };
       a.onended = function () { setSpeaking(false); };
@@ -213,13 +149,9 @@
     function playCurrent() {
       if (!current.text) return;
       try { if (player) { player.pause(); player = null; } } catch (e) { /* noop */ }
-      refreshVoices();
-      // صوت مصري على الجهاز الأول، وملف الـmp3 بديل عشان الصفحة ما تسكتش
-      if (egyptianVoice && speak(current.text, onSpeakState)) return;
+      if (!current.key) { setNote('الرد ده لسه مفيهوش تسجيل.'); return; }
+      setNote('');
       playFile();
-      if (!egyptianVoice) {
-        setNote('صوت الموبايل العربي مش مصري، نزّل صوت مصر من إعدادات الجهاز. الصوت اللي بتسمعه دلوقتي من ملف مسجل.');
-      }
     }
 
     function showOrder(q) {
@@ -353,14 +285,15 @@
 
     var voiceTest = app.querySelector('[data-voicetest]');
     voiceTest.addEventListener('click', function () {
-      refreshVoices();
-      var line = 'أهلاً يا مستر محمود، أنا ' + emp.name + '، ' + emp.title + '. تحت أمرك.';
-      if (!egyptianVoice) {
-        setNote('مفيش صوت مصري على الجهاز. نزّل صوت مصر من إعدادات الجهاز (الإعدادات ← اللغة ← تحويل النص لكلام)، وبعدها جرّب تاني.');
-        return;
-      }
-      setNote('الصوت المستخدم: ' + (egyptianVoice.name || '') + ' (' + (egyptianVoice.lang || '') + ')');
-      speak(line, onSpeakState);
+      try { if (player) { player.pause(); player = null; } } catch (e) { /* noop */ }
+      setNote('');
+      var a = new Audio('audio/' + emp.id + '-work.mp3?v=17');
+      player = a;
+      a.onplay = function () { setSpeaking(true); };
+      a.onended = function () { setSpeaking(false); };
+      a.onerror = function () { setSpeaking(false); setNote('التسجيل مش موجود.'); };
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { setSpeaking(false); });
     });
 
     shareBtn.addEventListener('click', shareOrder);
