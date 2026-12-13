@@ -199,9 +199,13 @@
       } catch (e) { /* noop */ }
     }
 
-    function copyOrder(text) {
-      setNote('اتنسخ، افتح انستينكت والزقه.');
-      try { window.open('instinct://', '_blank'); } catch (e) { /* noop */ }
+    function copyOrder(text, ok) {
+      if (ok) {
+        setNote('اتنسخ، افتح انستينكت والزقه.');
+        try { window.open('instinct://', '_blank'); } catch (e) { /* noop */ }
+      } else {
+        setNote('انسخ النص اللي فوق بإيدك وابعته في انستينكت.');
+      }
     }
 
     function shareOrder() {
@@ -210,7 +214,7 @@
       if (navigator.share) {
         navigator.share({ text: text }).catch(function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () { copyOrder(text); }, function () { fallbackCopy(text); copyOrder(text); });
+            navigator.clipboard.writeText(text).then(function () { copyOrder(text, true); }, function () { fallbackCopy(text); copyOrder(text, false); });
           } else {
             fallbackCopy(text);
             copyOrder(text);
@@ -219,7 +223,7 @@
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { copyOrder(text); }, function () { fallbackCopy(text); copyOrder(text); });
+        navigator.clipboard.writeText(text).then(function () { copyOrder(text, true); }, function () { fallbackCopy(text); copyOrder(text, false); });
       } else {
         fallbackCopy(text);
         copyOrder(text);
