@@ -201,7 +201,7 @@
 
     function playFile() {
       if (!current.key) return;
-      var a = new Audio('audio/' + current.key + '.mp3?v=9');
+      var a = new Audio('audio/' + current.key + '.mp3?v=16');
       player = a;
       a.onplay = function () { setSpeaking(true); };
       a.onended = function () { setSpeaking(false); };
