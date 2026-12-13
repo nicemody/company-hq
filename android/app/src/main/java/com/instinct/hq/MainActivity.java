@@ -17,7 +17,8 @@ import android.app.Activity;
 
 public class MainActivity extends Activity {
 
-    private static final String START_URL = "https://nicemody.github.io/company-hq/?v=10";
+    private static final String START_URL = "https://nicemody.github.io/company-hq/?v=12";
+    private static final String APP_VERSION = "1.0-12";
     private WebView web;
     private PermissionRequest pending;
 
@@ -40,6 +41,12 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        // كل نسخة جديدة من التطبيق بتمسح الكاش القديم مرة واحدة، عشان ما يفتحش نسخة قديمة من الصفحة
+        android.content.SharedPreferences prefs = getSharedPreferences("hq", MODE_PRIVATE);
+        if (!APP_VERSION.equals(prefs.getString("seen_version", ""))) {
+            web.clearCache(true);
+            prefs.edit().putString("seen_version", APP_VERSION).apply();
+        }
 
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {
