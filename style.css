@@ -253,3 +253,16 @@ body { background: #0d0c0b; }
     cursor: pointer;
 }
 .hq-share:active { background: #463823; }
+
+.hq-voicetest {
+    align-self: flex-start;
+    border: 1px solid var(--hq-line);
+    background: transparent;
+    color: #cdb489;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    min-height: 36px;
+    cursor: pointer;
+}
