@@ -2,75 +2,7 @@
 (function () {
   'use strict';
 
-  var SCENE = { w: 390, h: 684, dy: 124 };
-
-  var shared = [
-    { keys: ['سعر', 'أسعار', 'تمن', 'كام', 'تكلفة', 'فلوس'], text: 'السعر بيختلف على حسب الشغل نفسه يا مستر محمود. هو بيبعتلك عرض سعر مكتوب بعد ما يشوف الطلب، ومفيش أي مبلغ بيتأكد غير لما توافق عليه.' },
-    { keys: ['مين المسؤول', 'مسؤول عن', 'مين بيعمل', 'مين يعمل'], text: 'كل قسم ومسؤوله مكتوبين على مكتبه: التصميم مع ريهام، والبرمجة مع أمنية، والحسابات مع سارة، والمتابعة مع ندا، والأفكار مع غزل، وتأجير السيارات مع شروق، والتنظيم مع ياسمين. والكلام الأخير لمستر محمود.' },
-    { keys: ['مين في الشركة', 'الشغل', 'الأقسام', 'اقسام', 'فريق'], text: 'إحنا تمانية هنا: مستر محمود المدير، وياسمين في الإدارة، وشروق في تأجير السيارات، وغزل في الأفكار، وندا في المتابعة، وسارة في الحسابات، وريهام في التصميم، وأمنية في البرمجة.' },
-    { keys: ['وقت', 'امتى', 'مدة', 'ميعاد'], text: 'المواعيد بتتظبط مع ياسمين على حسب حجم الشغل، وأي ميعاد بتسمعه هنا مبدئي لحد ما يتأكد في عرض السعر.' }
-  ];
-
-  var emps = [
-    { id: 'mahmoud', name: 'مستر محمود', dept: 'المدير',
-      role: 'أنا صاحب الشركة والمدير. بستقبل الطلبات، بوزّعها على الأقسام، وبمراجع الشغل قبل ما يتسلّم.',
-      work: ['مراجعة طلبين جداد النهاردة', 'عرض سعر لتأجير سيارات', 'متابعة تسليم مشروع البرمجة'],
-      box: { x: 218.4, y: 619, w: 58.1, h: 171 } },
-    { id: 'yasmin', name: 'ياسمين', dept: 'الإدارة',
-      role: 'بظبط المواعيد والاجتماعات والعقود والفواتير، وبخلي كل قسم عارف اللي عليه.',
-      work: ['جدول اجتماعات الأسبوع', 'متابعة عقدين مع العملاء', 'ترتيب الفواتير الشهرية'],
-      box: { x: 26.3, y: 619, w: 52.4, h: 171 } },
-    { id: 'shorouk', name: 'شروق', dept: 'تأجير السيارات',
-      role: 'شغلتي تأجير السيارات: الحجز، والأسعار اليومية، ومواعيد التسليم والاستلام.',
-      work: ['تأكيد حجزين للويك إند', 'مراجعة أسعار الأسبوع', 'تسليم عربية بكرة الصبح'],
-      box: { x: 261.9, y: 411.8, w: 48.2, h: 148.2 } },
-    { id: 'ghazal', name: 'غزل', dept: 'الأفكار',
-      role: 'بطلع أفكار الحملات والكلام اللي بيتكتب في الإعلانات، وبفكر في زاوية مختلفة لكل عميل.',
-      work: ['أفكار حملة لمحل ملابس', 'كتابة كلام إعلانين', 'مراجعة هوية صوت الشركة'],
-      box: { x: 134.2, y: 411.8, w: 43.6, h: 148.2 } },
-    { id: 'nada', name: 'ندا', dept: 'المتابعة',
-      role: 'أتابع العميل من أول سؤال لحد ما يستلم، وبفكّره بكل خطوة.',
-      work: ['متابعة ثلاث عملاء جدد', 'تذكير بمراجعة تصميم', 'تجميع ملاحظات العملاء'],
-      box: { x: 4.6, y: 411.8, w: 42.1, h: 148.2 } },
-    { id: 'sara', name: 'سارة', dept: 'الحسابات',
-      role: 'أنا على الحسابات والفواتير والمرتبات، وبظبط كل قرش داخل وخارج.',
-      work: ['فواتير الشهر', 'مراجعة مصاريف التشغيل', 'كشف حساب عميل'],
-      box: { x: 340.7, y: 225.5, w: 39.3, h: 134.5 } },
-    { id: 'reham', name: 'ريهام', dept: 'التصميم',
-      role: 'أنا على التصميم: الشعارات والبوستات وهوية الشركة، وبخلي الشكل يقول الكلام من غير حروف.',
-      work: ['شعار لعميل جديد', 'ست بوستات لسوشيال', 'تعديلات على هوية محل'],
-      box: { x: 210.4, y: 225.5, w: 39.9, h: 134.5 } },
-    { id: 'omnia', name: 'أمنية', dept: 'البرمجة',
-      role: 'أنا على البرمجة: المواقع والتطبيقات، من أول الشاشة لحد ما يبقى شغال على الموبايل.',
-      work: ['صفحة هبوط لعميل', 'مراجعة سرعة موقع', 'تجربة الموقع على الموبايل'],
-      box: { x: 75.2, y: 225.5, w: 50.4, h: 134.5 } }
-  ];
-
-  function norm(s) {
-    return String(s || '').toLowerCase()
-      .replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
-  }
-
-  function reply(emp, q) {
-    var t = norm(q);
-    var own = [
-      { keys: ['بتعملي ايه', 'بتعمل ايه', 'شغلك', 'شغل', 'بتعملوا ايه', 'دورك'], text: 'شغلي هنا يا مستر محمود. ' + emp.role + ' واللي شايلاه دلوقتي: ' + emp.work.join('، ') + '.' },
-      { keys: ['اسمك', 'مين انت', 'انتي مين', 'انت مين'], text: 'أنا ' + emp.name + '، ' + emp.dept + ' في شركة مستر محمود. تحت أمرك.' },
-      { keys: ['سلام', 'اهلا', 'هاي', 'صباح', 'مساء'], text: 'أهلاً يا مستر محمود. أنا ' + emp.name + ' من ' + emp.dept + '. اسألني عن القسم أو عن الشغل اللي ماشي دلوقتي وأنا أقولك.' }
-    ];
-    var all = own.concat(shared);
-    for (var i = 0; i < all.length; i++) {
-      for (var j = 0; j < all[i].keys.length; j++) {
-        if (t.indexOf(norm(all[i].keys[j])) !== -1) return all[i].text;
-      }
-    }
-    return 'أنا ' + emp.name + '، ' + emp.dept + '. ' + emp.role + ' اسألني عن القسم، أو الأسعار، أو مين مسؤول عن إيه يا مستر محمود.';
-  }
-
-  function byId(id) {
-    for (var i = 0; i < emps.length; i++) if (emps[i].id === id) return emps[i];
-    return null;
-  }
+  var SCENE = HQ.SCENE, emps = HQ.emps, reply = HQ.reply, byId = HQ.byId;
 
   var app = document.getElementById('app');
   var rec = null;
@@ -119,7 +51,7 @@
       '<div class="hq-block">' +
       '<h2 class="hq-h2">' + (e.id === 'mahmoud' ? 'شغله الحالي' : 'شغلها الحالي') + '</h2>' +
       '<ul class="hq-work">' + work + '</ul>' +
-      '<p class="hq-role">' + e.role + '</p>' +
+      '<p class="hq-role">' + e.title + '. ' + e.desc + '</p>' +
       '</div>' +
       '<div class="hq-block">' +
       '<h2 class="hq-h2">اتكلم مع ' + e.name + '</h2>' +
@@ -215,16 +147,39 @@
       note.textContent = t;
     }
 
+    var current = { text: '', key: '' };
+    var player = null;
+
+    function setSpeaking(on) {
+      speaking = on;
+      again.disabled = on;
+      again.textContent = on ? 'بتكلم…' : 'قول تاني';
+    }
+
+    function onSpeakState(state) {
+      setSpeaking(state === 'speaking');
+      if (state === 'no-tts') setNote('جهازك مش بيدعم النطق من المتصفح، الرد مكتوب تحت.');
+    }
+
+    function playCurrent() {
+      if (!current.text) return;
+      try { if (player) { player.pause(); player = null; } } catch (e) { /* noop */ }
+      if (!current.key) { speak(current.text, onSpeakState); return; }
+      var a = new Audio('audio/' + current.key + '.mp3?v=9');
+      player = a;
+      a.onplay = function () { setSpeaking(true); };
+      a.onended = function () { setSpeaking(false); };
+      a.onerror = function () { speak(current.text, onSpeakState); };
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { speak(current.text, onSpeakState); });
+    }
+
     function answerFor(q) {
-      var text = reply(emp, q);
+      var res = reply(emp, q);
+      current = { text: res.text, key: res.key };
       ansBox.hidden = false;
-      ansText.textContent = text;
-      speak(text, function (state) {
-        speaking = state === 'speaking';
-        again.disabled = speaking;
-        again.textContent = speaking ? 'بتكلم…' : 'قول تاني';
-        if (state === 'no-tts') setNote('جهازك مش بيدعم النطق من المتصفح، الرد مكتوب تحت.');
-      });
+      ansText.textContent = res.text;
+      playCurrent();
     }
 
     function sendTyped() {
@@ -296,16 +251,8 @@
       if (ev.key === 'Enter') { ev.preventDefault(); sendTyped(); }
     });
     again.addEventListener('click', function () {
-      answerFor2();
+      playCurrent();
     });
-    function answerFor2() {
-      var text = ansText.textContent || '';
-      if (text) speak(text, function (state) {
-        speaking = state === 'speaking';
-        again.disabled = speaking;
-        again.textContent = speaking ? 'بتكلم…' : 'قول تاني';
-      });
-    }
   }
 
   window.addEventListener('hashchange', render);
