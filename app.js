@@ -207,10 +207,12 @@
       current = { text: res.text, key: res.key };
       ansBox.hidden = false;
       if (res.key === emp.id + '-fallback') {
-        // دي طلبية مش سؤال: الموظفة تأكد الاستلام، والطلب يتبعت لمستر محمود
-        ansText.textContent = 'تحت أمرك يا مستر محمود، الطلب وصلني وببدأ فيه.';
+        // دي طلبية مش سؤال: الموظفة تأكد الاستلام بتسجيل، والطلب يتبعت لمستر محمود
+        var ack = 'تحت أمرك يا مستر محمود، الطلب وصلني وببدأ فيه.';
+        current = { text: ack, key: 'order-ack' };
+        ansText.textContent = ack;
         showOrder(q);
-        setSpeaking(false);
+        playCurrent();
         return;
       }
       orderBox.hidden = true;
