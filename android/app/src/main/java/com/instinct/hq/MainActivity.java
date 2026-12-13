@@ -17,8 +17,8 @@ import android.app.Activity;
 
 public class MainActivity extends Activity {
 
-    private static final String START_URL = "https://nicemody.github.io/company-hq/?v=15";
-    private static final String APP_VERSION = "1.0-15";
+    private static final String START_URL = "https://nicemody.github.io/company-hq/";
+    private static final String APP_VERSION = "1.1";
     private WebView web;
     private PermissionRequest pending;
 
