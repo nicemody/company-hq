@@ -74,8 +74,57 @@
       '</div>' +
       '<p class="hq-honest">الردود من كارت مكتوب عندنا، مش من موديل ذكاء اصطناعي. ' + (e.id === 'mahmoud' ? 'الموظف بيرد على اللي يعرفه عن قسمه وشغله.' : 'الموظفة بترد على اللي تعرفه عن قسمها وشغلها.') + '</p>' +
       '</div>' +
+      '<div class="hq-block hq-orders" data-orders data-orders-emp="' + e.id + '" hidden>' +
+      '<h2 class="hq-h2">' + (e.id === 'mahmoud' ? 'الأوامر اللي جاتله' : 'الأوامر اللي جاتلك') + '</h2>' +
+      '<div data-orders-list></div>' +
+      '</div>' +
       '</div>' +
       '</div>';
+  }
+
+  var ordersPromise = null;
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fmtWhen(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
+    } catch (err) {
+      return d.toISOString().slice(0, 16).replace('T', ' ');
+    }
+  }
+
+  function loadOrders() {
+    if (ordersPromise) return ordersPromise;
+    ordersPromise = fetch('orders.json?v=19', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+    return ordersPromise;
+  }
+
+  function fillOrders(emp) {
+    loadOrders().then(function (list) {
+      if (!list || !list.length) return;
+      var box = app.querySelector('[data-orders]');
+      if (!box || box.getAttribute('data-orders-emp') !== emp.id) return;
+      var mine = list.filter(function (o) { return o && o.emp === emp.id && o.order && o.reply; });
+      if (!mine.length) return;
+      mine.sort(function (a, b) { return new Date(b.ts).getTime() - new Date(a.ts).getTime(); });
+      var host = box.querySelector('[data-orders-list]');
+      if (!host) return;
+      host.innerHTML = mine.map(function (o) {
+        return '<article class="hq-order-item">' +
+          '<p class="hq-order-q">' + esc(o.order) + '</p>' +
+          '<p class="hq-order-a"><span class="hq-who">' + esc(emp.name) + '</span>' + esc(o.reply) + '</p>' +
+          '<p class="hq-order-t">' + esc(fmtWhen(o.ts)) + '</p>' +
+          '</article>';
+      }).join('');
+      box.hidden = false;
+    });
   }
 
   function stopMic() {
@@ -105,6 +154,8 @@
     });
 
     if (!emp) return;
+
+    fillOrders(emp);
 
     var note = app.querySelector('[data-note]');
     var heard = app.querySelector('[data-heard]');

@@ -266,3 +266,16 @@ body { background: #0d0c0b; }
     min-height: 36px;
     cursor: pointer;
 }
+
+.hq-orders { border-top: 1px solid var(--hq-line); padding-top: 18px; }
+.hq-order-item {
+    border: 1px solid var(--hq-line);
+    background: var(--hq-bg2);
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+}
+.hq-order-q { margin: 0 0 6px; font-size: 13px; font-weight: 700; line-height: 1.7; color: var(--hq-gold); }
+.hq-order-a { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--hq-ink); }
+.hq-order-a .hq-who { margin-left: 6px; }
+.hq-order-t { margin: 8px 0 0; font-size: 11px; color: #857a69; }
