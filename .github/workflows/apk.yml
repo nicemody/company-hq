@@ -27,7 +27,19 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          set +e
+          gradle assembleDebug --no-daemon --stacktrace > /tmp/build.log 2>&1
+          code=$?
+          if [ $code -ne 0 ]; then
+            echo "=== first errors ==="
+            grep -n -i -m 40 -E "error:|FAILURE:|What went wrong|Caused by|Could not|not found" /tmp/build.log | head -40
+            echo "=== tail ==="
+            tail -40 /tmp/build.log
+            msg=$(grep -i -m 1 -A2 "What went wrong" /tmp/build.log | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-900)
+            echo "::error::$msg"
+            exit $code
+          fi
 
       - name: Publish APK to repo root
         run: |
