@@ -64,6 +64,10 @@
       '<p data-answer-text></p>' +
       '<button type="button" class="hq-again" data-again="1">قول تاني</button>' +
       '</div>' +
+      '<div class="hq-order" data-order hidden>' +
+      '<p class="hq-order-text" data-order-text></p>' +
+      '<button type="button" class="hq-share" data-share="1">ابعته لمستر محمود</button>' +
+      '</div>' +
       '<div class="hq-write">' +
       '<input data-input type="text" placeholder="أو اكتب سؤالك هنا" aria-label="اكتب سؤالك" />' +
       '<button type="button" data-send="1">ابعت</button>' +
@@ -139,6 +143,10 @@
     var micLabel = app.querySelector('[data-mic-label]');
     var input = app.querySelector('[data-input]');
     var again = app.querySelector('[data-again]');
+    var orderBox = app.querySelector('[data-order]');
+    var orderText = app.querySelector('[data-order-text]');
+    var shareBtn = app.querySelector('[data-share]');
+    var orderValue = '';
     var listening = false;
 
     function setNote(t) {
@@ -174,10 +182,63 @@
       if (pr && pr.catch) pr.catch(function () { speak(current.text, onSpeakState); });
     }
 
+    function showOrder(q) {
+      orderValue = q;
+      orderText.textContent = 'ل' + emp.name + ': ' + q;
+      orderBox.hidden = false;
+    }
+
+    function fallbackCopy(text) {
+      try {
+        var t = document.createElement('textarea');
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+      } catch (e) { /* noop */ }
+    }
+
+    function copyOrder(text) {
+      setNote('اتنسخ، افتح انستينكت والزقه.');
+      try { window.open('instinct://', '_blank'); } catch (e) { /* noop */ }
+    }
+
+    function shareOrder() {
+      if (!orderValue) return;
+      var text = 'ل' + emp.name + ': ' + orderValue;
+      if (navigator.share) {
+        navigator.share({ text: text }).catch(function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { copyOrder(text); }, function () { fallbackCopy(text); copyOrder(text); });
+          } else {
+            fallbackCopy(text);
+            copyOrder(text);
+          }
+        });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { copyOrder(text); }, function () { fallbackCopy(text); copyOrder(text); });
+      } else {
+        fallbackCopy(text);
+        copyOrder(text);
+      }
+    }
+
     function answerFor(q) {
       var res = reply(emp, q);
       current = { text: res.text, key: res.key };
       ansBox.hidden = false;
+      if (res.key === emp.id + '-fallback') {
+        // دي طلبية مش سؤال: الموظفة تأكد الاستلام، والطلب يتبعت لمستر محمود
+        ansText.textContent = 'تحت أمرك يا مستر محمود، الطلب وصلني وببدأ فيه.';
+        showOrder(q);
+        setSpeaking(false);
+        return;
+      }
+      orderBox.hidden = true;
+      orderValue = '';
       ansText.textContent = res.text;
       playCurrent();
     }
@@ -246,6 +307,7 @@
       if (listening) { stopMic(); setNote(''); } else startMic();
     });
 
+    shareBtn.addEventListener('click', shareOrder);
     app.querySelector('[data-send]').addEventListener('click', sendTyped);
     input.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') { ev.preventDefault(); sendTyped(); }

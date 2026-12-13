@@ -232,3 +232,24 @@ body { background: #0d0c0b; }
     text-underline-offset: 3px;
     cursor: pointer;
 }
+
+.hq-order {
+    border: 1px solid rgba(232, 201, 138, 0.45);
+    background: #17140f;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+.hq-order-text { margin: 0 0 10px; font-size: 13px; line-height: 1.7; color: var(--hq-ink); }
+.hq-share {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 10px;
+    border: 1px solid rgba(232, 201, 138, 0.55);
+    background: linear-gradient(180deg, #3a2f20 0%, #221c14 100%);
+    color: var(--hq-gold-2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.hq-share:active { background: #463823; }
