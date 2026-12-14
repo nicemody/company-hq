@@ -19,27 +19,27 @@ small{display:block;color:#667;margin-top:18px;font-size:13px;line-height:1.7}
 <h1>واجهة مستر محمود</h1>
 <p>اضغط الزر، الملف هينزل على تليفونك جاهز للاستيراد في تطبيق الساعة.</p>
 <button id="b">تحميل ملف الواجهة (.bin)</button>
-<small id="s">الحجم 194,884 بايت — نسخة 4</small>
+<small id="s">الحجم 326,488 بايت — نسخة 1</small>
 <script>
-var P=["4-QCY-Mahmoud-Silver-466-v4.bin.001","2-QCY-Mahmoud-Silver-466-v4.bin.002","3-QCY-Mahmoud-Silver-466-v4.bin.003"];
+var P=["1-QCY-Mahmoud-CURREN-Black-466.bin.001.b64","2-QCY-Mahmoud-CURREN-Black-466.bin.002.b64","3-QCY-Mahmoud-CURREN-Black-466.bin.003.b64","4-QCY-Mahmoud-CURREN-Black-466.bin.004.b64","5-QCY-Mahmoud-CURREN-Black-466.bin.005.b64","6-QCY-Mahmoud-CURREN-Black-466.bin.006.b64"];
 var b=document.getElementById('b'),s=document.getElementById('s');
 b.onclick=async function(){
   b.disabled=true; s.textContent='بنجهّز الملف…';
   try{
-    var parts=[],total=0,i,r,ab;
+    var txt='',i,r;
     for(i=0;i<P.length;i++){
       r=await fetch(P[i],{cache:'no-store'});
-      if(!r.ok) throw new Error(P[i]+' → '+r.status);
-      ab=await r.arrayBuffer(); parts.push(new Uint8Array(ab)); total+=ab.byteLength;
+      if(!r.ok) throw new Error(P[i]+' \u2192 '+r.status);
+      txt+=(await r.text()).replace(/[\s]+/g,'');
     }
-    var all=new Uint8Array(total),o=0;
-    for(i=0;i<parts.length;i++){ all.set(parts[i],o); o+=parts[i].length; }
+    var bin=atob(txt), all=new Uint8Array(bin.length);
+    for(i=0;i<bin.length;i++) all[i]=bin.charCodeAt(i);
     var blob=new Blob([all],{type:'application/octet-stream'});
     var a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download='QCY-Mahmoud-Silver-466.bin';
+    a.download='QCY-Mahmoud-CURREN-Black-466.bin';
     document.body.appendChild(a); a.click(); a.remove();
-    s.textContent='اتنزّل '+total.toLocaleString('en')+' بايت — استورده في تطبيق الساعة';
+    s.textContent='اتنزّل '+all.length.toLocaleString('en')+' بايت — استورده في تطبيق الساعة';
   }catch(e){
     s.textContent='حصلت مشكلة: '+e.message;
   }
