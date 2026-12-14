@@ -279,3 +279,11 @@ body { background: #0d0c0b; }
 .hq-order-a { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--hq-ink); }
 .hq-order-a .hq-who { margin-left: 6px; }
 .hq-order-t { margin: 8px 0 0; font-size: 11px; color: #857a69; }
+
+.hq-work-link {
+    color: var(--hq-gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201, 169, 110, .45);
+    font-weight: 700;
+    white-space: nowrap;
+}

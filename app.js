@@ -40,7 +40,11 @@
   }
 
   function empHTML(e) {
-    var work = e.work.map(function (w) { return '<li>' + w + '</li>'; }).join('');
+    var work = e.work.map(function (w) {
+      if (typeof w === 'string') return '<li>' + w + '</li>';
+      var link = w.href ? ' <a class="hq-work-link" href="' + esc(w.href) + '" target="_blank" rel="noopener">' + esc(w.label || 'افتح') + '</a>' : '';
+      return '<li>' + esc(w.text) + link + '</li>';
+    }).join('');
     return '<div class="hq-app">' +
       '<button type="button" class="hq-back" data-back="1">→ كل المكاتب</button>' +
       '<div class="hq-emp">' +
