@@ -45,6 +45,7 @@
       var link = w.href ? ' <a class="hq-work-link" href="' + esc(w.href) + '" target="_blank" rel="noopener">' + esc(w.label || 'افتح') + '</a>' : '';
       return '<li>' + esc(w.text) + link + '</li>';
     }).join('');
+    if (!work) work = '<li class="hq-empty">' + (e.id === 'mahmoud' ? 'لسه مفيش شغل مطلوب منه.' : 'لسه مفيش شغل مطلوب منها.') + '</li>';
     return '<div class="hq-app">' +
       '<button type="button" class="hq-back" data-back="1">→ كل المكاتب</button>' +
       '<div class="hq-emp">' +

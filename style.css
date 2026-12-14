@@ -287,3 +287,6 @@ body { background: #0d0c0b; }
     font-weight: 700;
     white-space: nowrap;
 }
+
+.hq-work li.hq-empty { color: #857a69; }
+.hq-work li.hq-empty::before { content: '—'; color: #6d6355; }
